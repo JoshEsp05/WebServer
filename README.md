@@ -18,7 +18,7 @@ Navegador (PC / móvil)
 
 - **Nginx** es el único punto de entrada. Recibe las peticiones y las reenvía a los servicios internos.
 - **Darkstat** y **Beszel Hub** escuchan solo en `127.0.0.1`, de modo que no son accesibles directamente desde la red; todo pasa por Nginx.
-- **mDNS (Avahi)** publica el nombre `monitoreo.local` (ejemplo) para no depender de la IP.
+- **mDNS (Avahi)** publica el nombre `livemonitoringje.local` (ejemplo) para no depender de la IP.
 
 ## Servicios
 
@@ -34,7 +34,7 @@ Monitor de tráfico de red en tiempo real. Captura paquetes en la interfaz inal�
 
 - Configuración: `/etc/darkstat/init.cfg`
 - Servicio runit: `/etc/sv/darkstat`
-- Acceso: `http://monitoreo.local/darkstat/` (requiere usuario y contraseña)
+- Acceso: `http://livemonitoringje.local/darkstat/` (requiere usuario y contraseña)
 
 ### Beszel
 Plataforma de monitoreo de sistema (CPU, RAM, disco, red, etc.). Se compone de dos piezas:
@@ -42,10 +42,10 @@ Plataforma de monitoreo de sistema (CPU, RAM, disco, red, etc.). Se compone de d
 - **Beszel Hub**: panel web y API. Escucha en `127.0.0.1:8090`. Servicio runit: `/etc/sv/beszel-hub`. Se le pasó la variable `APP_URL` para que genere correctamente las rutas bajo `/beszel/`.
 - **Beszel Agent**: recolector de métricas del sistema local. Escucha en el puerto `45876` y se conecta al Hub. Servicio runit: `/etc/sv/beszel-agent`, con variables en `/etc/beszel-agent.env`.
 
-Acceso: `http://monitoreo.local/beszel/` (tiene su propio sistema de inicio de sesión).
+Acceso: `http://livemonitoringje.local/beszel/` (tiene su propio sistema de inicio de sesión).
 
 ### Avahi (mDNS)
-Publica el nombre `monitoreo.local` en la red local para resolverlo a la IP actual de la máquina sin necesidad de configurar DNS manualmente en los clientes.
+Publica el nombre `livemonitoringje.local` en la red local para resolverlo a la IP actual de la máquina sin necesidad de configurar DNS manualmente en los clientes.
 
 - Servicio runit: `/etc/sv/avahi-daemon`
 
@@ -109,6 +109,5 @@ Darkstat, Beszel Hub y Beszel Agent tienen enlaces en `/etc/runit/runsvdir/curre
 ## Notas
 
 - La IP de la máquina puede cambiar (DHCP); por eso se usa un nombre mDNS en lugar de una IP fija.
-- En este documento se usa `monitoreo.local` como ejemplo; sustitúyelo por el nombre real configurado en Avahi.
 - Los servicios internos (Darkstat y Beszel) escuchan solo en `127.0.0.1` para no quedar expuestos directamente en la red.
 - No se incluyen credenciales, tokens ni direcciones IP concretas en este documento.
