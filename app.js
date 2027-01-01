@@ -22,7 +22,8 @@ async function loadStatus() {
                   const nombres = {
                         nginx: 'Nginx',
                               darkstat: 'Darkstat',
-                                    beszel: 'Beszel'
+                                    beszel: 'Beszel',
+                                      samba: 'Samba (archivos)'
                                         };
                                             grid.innerHTML = '';
                                                 let i = 0;
